@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Transaction History</h2>
+
+    {% if transactions %}
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Stock Symbol</th>
+                <th>Action</th>
+                <th>Quantity</th>
+                <th>Price per Share</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for txn in transactions %}
+            <tr>
+                <td>{{ txn.date }}</td>
+                <td>{{ txn.stock_symbol }}</td>
+                <td>{{ txn.action }}</td>
+                <td>{{ txn.quantity }}</td>
+                <td>${{ "%.2f"|format(txn.price) }}</td>
+                <td>${{ "%.2f"|format(txn.quantity * txn.price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No transactions found.</p>
+    {% endif %}
+</div>
+{% endblock %}
